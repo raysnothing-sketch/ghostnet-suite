@@ -1,80 +1,51 @@
-# GhostNet Suite
+﻿# GhostNet Suite
 
-**Plateforme intégrée de protection de la confidentialité et de réduction des empreintes numériques.**
+Integrated desktop platform for privacy protection and digital fingerprint exposure reduction.
 
-GhostNet Suite est une application desktop open source conçue pour protéger la confidentialité des communications et des activités de navigation, standardiser les métadonnées d'empreintes numériques et fournir un audit continu des risques d'exposition.
+## For recruiters (DE/EN)
 
----
+- **Role/Focus**: Security/privacy engineering, desktop systems, Rust + TypeScript/Tauri architecture.
+- **What I built/contribute to**: a local-first privacy suite combining a Tauri desktop UI, Rust agent, patched Chromium components, and exposure auditing.
+- **Engineering highlights**: fail-closed proxy design, Tor routing, DNS/QUIC leak protections, fingerprint standardization, encrypted local storage via OS keyring, no remote telemetry.
 
-## 🛡️ Fonctionnalités Principales
+## Core features (from repository documentation)
 
-1. **GhostNet Desktop :**
-   - Tableau de bord centralisé avec indice de confidentialité dynamique.
-   - Modes de protection adaptatifs : **Standard**, **Advanced**, **Maximum**.
-   - Interface moderne construite avec Tauri 2, React 19 et TypeScript.
+1. **GhostNet Desktop**: centralized dashboard, dynamic privacy score, adaptive modes (Standard/Advanced/Maximum), Tauri 2 + React 19 + TypeScript UI.
+2. **GhostNet Network**: Tor routing (Arti Rust / system Tor daemon), local fail-closed proxy (SOCKS5/SOCKS5h/HTTP/WireGuard), Level 1 browser kill switch, DNS leak protection, QUIC/UDP neutralization.
+3. **GhostNet Browser**: custom Chromium C++ patches, fingerprint standardization (not spoofing), WebRTC/Canvas/WebGL/Audio/Client Hints restrictions, encrypted cookie/profile containers (`os_crypt_key`).
+4. **GhostNet Identity**: isolated profiles (Personal/Professional/Research), disposable ephemeral sessions, 100% local-first, no remote account, no telemetry.
+5. **GhostNet Scanner**: real-time exposure diagnostics (IPv4/IPv6, DNS leaks, WebRTC ICE candidates), fingerprint consistency checks, tracker neutralization report, JSON audit export.
 
-2. **GhostNet Network :**
-   - Routage sécurisé via le réseau **Tor** (support Arti en Rust et daemon Tor système).
-   - Relais proxy local *fail-closed* avec prise en charge SOCKS5, SOCKS5h, HTTP et WireGuard.
-   - **Browser Kill Switch** de Niveau 1 (interruption immédiate en cas de rupture de proxy).
-   - Protection stricte contre les fuites DNS (résolution distante obligatoire) et neutralisation QUIC/UDP.
+## Architecture & technologies
 
-3. **GhostNet Browser :**
-   - Moteur Chromium personnalisé avec patches natifs au niveau C++.
-   - **Standardisation des empreintes numériques** (vs manipulation artificielle/spoofing).
-   - Filtrage et restriction des canaux WebRTC, Canvas, WebGL, Audio et métadonnées Client Hints.
-   - Chiffrement étanche des conteneurs de cookies et profils (`os_crypt_key`).
-
-4. **GhostNet Identity :**
-   - Profils de navigation hermétiques et isolés : *Personnel*, *Professionnel*, *Recherche*.
-   - Mode **Session Éphémère (Disposable)** sans persistance sur disque.
-   - Zéro compte distant requis, architecture 100 % *local-first*, zéro télémétrie.
-
-5. **GhostNet Scanner :**
-   - Centre de diagnostic d'exposition en temps réel (IPv4/IPv6, fuites DNS, candidats ICE WebRTC).
-   - Vérification de la cohérence des empreintes matérielles et de la liste des traceurs neutralisés.
-   - Génération et export de rapports d'audit de sécurité au format JSON.
-
----
-
-## 🏗️ Architecture & Technologies
-
-| Composant | Technologie |
+| Component | Technology |
 |---|---|
-| Desktop Shell | Tauri 2 (Rust) |
-| Interface Utilisateur | React 19, TypeScript, Vite |
-| Moteur Système (Agent) | Rust, Tokio, Serde |
-| Base de Données Locale | SQLite (`sqlx`) chiffré au repos via trousseau d'accès OS (`keyring`) |
-| Navigateur | Chromium C++ personnalisé (Patches natifs) |
-| Systèmes d'exploitation cibles | Windows 11 (64-bit) & Ubuntu Linux 24.04+ LTS |
+| Desktop shell | Tauri 2 (Rust) |
+| UI | React 19, TypeScript, Vite |
+| System agent | Rust, Tokio, Serde |
+| Local DB | SQLite (`sqlx`) encrypted at rest via OS keyring |
+| Browser | Custom Chromium C++ patches |
+| Target OS | Windows 11 (64-bit), Ubuntu Linux 24.04+ LTS |
 
----
+## Quick start
 
-## 🚀 Démarrage Rapide
+### Prerequisites
+- Node.js v20+
+- Rust v1.80+ (`x86_64-pc-windows-msvc` on Windows, gcc on Linux)
 
-### Prérequis
-- [Node.js](https://nodejs.org/) v20+
-- [Rust](https://rustup.rs/) v1.80+ (avec cible `x86_64-pc-windows-msvc` sous Windows ou gcc sous Linux)
-
-### Lancer l'interface de développement
 ```bash
-# Aller dans le répertoire desktop
 cd desktop
-
-# Installer les dépendances
 npm install
-
-# Lancer le serveur Vite de développement
 npm run dev
-
-# Tester la compilation TypeScript et le bundle de production
 npm run build
 ```
 
----
+## License & attribution
 
-## 📜 Licence & Attribution
+- Distributed under **AGPL-3.0-or-later**.
+- Includes/evolves technical components from Fury Anti-Detect Browser (Copyright 2026 Bogdan Shapovalov and Fury contributors), reoriented toward privacy engineering and confidentiality standardization.
+- See `THIRD-PARTY-NOTICES.md` for third-party attributions.
 
-* **GhostNet Suite** est distribué sous licence **AGPL-3.0-or-later**.
-* Ce projet reprend et fait évoluer des composants techniques issus de [Fury Anti-Detect Browser](https://github.com/furyteamtop/fury-antidetect-browser) (Copyright © 2026 Bogdan Shapovalov et contributeurs Fury), réorientés vers une finalité de Privacy Engineering et de standardisation de la confidentialité.
-* Consultez [`THIRD-PARTY-NOTICES.md`](THIRD-PARTY-NOTICES.md) pour le détail des attributions et licences tierces.
+## Notes for German recruiters
+
+Dieses Projekt demonstriert Security-by-Design und Privacy Engineering in einer Desktop-Architektur: Rust/Tauri, lokale Datenhaltung, fail-closed Netzwerkkontrollen und auditierbare Sicherheitsprüfungen. Die Angaben sind auf die im Repository dokumentierte Architektur und Funktionen beschränkt.
